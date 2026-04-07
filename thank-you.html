@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0a09">
+    <title>Dziękujemy! — Lens Studio</title>
+
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@300,400,500,600,700&f[]=switzer@300,400,500,600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <style>
+        .wow-preloader{position:fixed;inset:0;z-index:99999;background:#0c0a09;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+        .wow-preloader.is-loaded{opacity:0;visibility:hidden;pointer-events:none}
+        .wow-preloader__ring{width:48px;height:48px;border:2px solid rgba(234,179,8,.15);border-top-color:#eab308;border-radius:50%;animation:l-spin .8s linear infinite}
+        @keyframes l-spin{to{transform:rotate(360deg)}}
+        body.is-loading{overflow:hidden}
+
+        /* Thank You Hero */
+        .wow-thankyou{
+            min-height:80vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding:120px 24px 80px;
+            position:relative;
+            overflow:hidden;
+        }
+
+        /* Checkmark Circle Animation */
+        .wow-thankyou__check{
+            width:120px;height:120px;
+            margin:0 auto 40px;
+            position:relative;
+        }
+        .wow-thankyou__check-circle{
+            stroke:#eab308;
+            stroke-width:2;
+            fill:none;
+            stroke-dasharray:314;
+            stroke-dashoffset:314;
+            animation:drawCircle .8s ease-out .3s forwards;
+        }
+        .wow-thankyou__check-mark{
+            stroke:#eab308;
+            stroke-width:2.5;
+            fill:none;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+            stroke-dasharray:60;
+            stroke-dashoffset:60;
+            animation:drawCheck .5s ease-out 1s forwards;
+        }
+        @keyframes drawCircle{
+            to{stroke-dashoffset:0;}
+        }
+        @keyframes drawCheck{
+            to{stroke-dashoffset:0;}
+        }
+
+        /* Glow behind circle */
+        .wow-thankyou__check::after{
+            content:'';
+            position:absolute;inset:-20px;
+            border-radius:50%;
+            background:radial-gradient(circle,rgba(234,179,8,.15) 0%,transparent 70%);
+            animation:glowPulse 2s ease-in-out infinite;
+        }
+        @keyframes glowPulse{
+            0%,100%{opacity:.4;transform:scale(1);}
+            50%{opacity:.7;transform:scale(1.08);}
+        }
+
+        /* Title & Subtitle */
+        .wow-thankyou__title{
+            font-family:var(--font-display);
+            font-size:clamp(2rem,5vw,3.5rem);
+            font-weight:500;
+            margin-bottom:16px;
+            opacity:0;
+            transform:translateY(24px);
+            animation:fadeUp .6s ease-out 1.2s forwards;
+        }
+        .wow-thankyou__title span{
+            color:var(--accent);
+        }
+        .wow-thankyou__subtitle{
+            font-size:1.05rem;
+            color:var(--text-muted);
+            max-width:540px;
+            margin:0 auto 48px;
+            line-height:1.7;
+            opacity:0;
+            transform:translateY(20px);
+            animation:fadeUp .6s ease-out 1.4s forwards;
+        }
+
+        @keyframes fadeUp{
+            to{opacity:1;transform:translateY(0);}
+        }
+
+        /* Steps */
+        .wow-thankyou__steps{
+            display:flex;
+            gap:32px;
+            justify-content:center;
+            flex-wrap:wrap;
+            margin-bottom:48px;
+            opacity:0;
+            animation:fadeUp .6s ease-out 1.6s forwards;
+        }
+        .wow-thankyou__step{
+            text-align:center;
+            max-width:180px;
+        }
+        .wow-thankyou__step-number{
+            width:48px;height:48px;
+            border-radius:50%;
+            border:1px solid rgba(234,179,8,.25);
+            display:inline-grid;
+            place-items:center;
+            font-family:var(--font-mono);
+            font-size:0.85rem;
+            color:var(--accent);
+            margin-bottom:12px;
+            background:rgba(234,179,8,.05);
+        }
+        .wow-thankyou__step-text{
+            font-size:0.88rem;
+            color:var(--text-muted);
+            line-height:1.5;
+        }
+
+        /* CTAs */
+        .wow-thankyou__cta{
+            display:flex;
+            gap:16px;
+            justify-content:center;
+            flex-wrap:wrap;
+            opacity:0;
+            animation:fadeUp .6s ease-out 1.8s forwards;
+        }
+
+        /* Social bar */
+        .wow-thankyou__social{
+            display:flex;
+            gap:16px;
+            justify-content:center;
+            margin-top:40px;
+            opacity:0;
+            animation:fadeUp .5s ease-out 2s forwards;
+        }
+        .wow-thankyou__social a{
+            width:44px;height:44px;
+            border-radius:50%;
+            border:1px solid rgba(255,255,255,.08);
+            display:grid;place-items:center;
+            color:var(--text-muted);
+            transition:border-color .3s,color .3s,background .3s;
+        }
+        .wow-thankyou__social a:hover{
+            border-color:var(--accent);
+            color:var(--accent);
+            background:rgba(234,179,8,.06);
+        }
+
+        /* Floating ring decorations */
+        .wow-thankyou__ring{
+            position:absolute;
+            border-radius:50%;
+            border:1px solid rgba(234,179,8,.07);
+            pointer-events:none;
+        }
+        .wow-thankyou__ring--1{width:300px;height:300px;top:-80px;right:-100px;animation:floatSlow 20s ease-in-out infinite;}
+        .wow-thankyou__ring--2{width:200px;height:200px;bottom:-60px;left:-80px;border-color:rgba(234,179,8,.04);animation:floatSlow 15s ease-in-out infinite reverse;}
+        @keyframes floatSlow{
+            0%,100%{transform:translate(0,0) rotate(0deg);}
+            33%{transform:translate(15px,-10px) rotate(3deg);}
+            66%{transform:translate(-10px,15px) rotate(-2deg);}
+        }
+    </style>
+</head>
+<body class="is-loading wow-grain">
+
+<!-- Preloader -->
+<div class="wow-preloader" aria-hidden="true">
+    <div class="wow-preloader__inner">
+        <div class="wow-preloader__ring"></div>
+        <span class="wow-preloader__text">LENS STUDIO</span>
+    </div>
+</div>
+
+<div class="wow-cursor" aria-hidden="true"><span class="wow-cursor__text">View</span></div>
+<div class="wow-grain" aria-hidden="true"></div>
+<div class="wow-progress-bar" aria-hidden="true"></div>
+<a href="#main-content" class="wow-skip-link">Przejdź do treści</a>
+
+<!-- ═══ HEADER ═══ -->
+<header class="wow-header" role="banner">
+    <div class="wow-header__inner">
+        <a href="index.html" class="wow-header__logo" aria-label="Lens Studio — Strona główna">
+            <span class="wow-header__logo-text">
+                <span class="wow-header__logo-main">LENS</span>
+                <span class="wow-header__logo-sub">STUDIO</span>
+            </span>
+        </a>
+        <nav class="wow-header__nav" role="navigation" aria-label="Nawigacja główna">
+            <ul class="wow-header__menu">
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#o-mnie">O mnie</a></li>
+                <li><a href="index.html#proces">Jak pracuję</a></li>
+                <li><a href="index.html#uslugi">Usługi</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+        <a href="contact.html" class="wow-header__cta wow-btn wow-btn--accent wow-btn--sm">Umów sesję</a>
+        <button class="wow-hamburger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="wow-mobile-menu">
+            <span class="wow-hamburger__line"></span>
+            <span class="wow-hamburger__line"></span>
+            <span class="wow-hamburger__line"></span>
+        </button>
+    </div>
+</header>
+
+<div class="wow-mobile-menu" id="wow-mobile-menu" aria-hidden="true">
+    <div class="wow-mobile-menu__inner">
+        <nav class="wow-mobile-menu__nav" aria-label="Nawigacja mobilna">
+            <ul class="wow-mobile-menu__list">
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#o-mnie">O mnie</a></li>
+                <li><a href="index.html#proces">Jak pracuję</a></li>
+                <li><a href="index.html#uslugi">Usługi</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+        <div class="wow-mobile-menu__footer">
+            <a href="tel:+48500600700" class="wow-mobile-menu__phone">+48 500 600 700</a>
+            <a href="mailto:kontakt@lensstudio.pl" class="wow-mobile-menu__email">kontakt@lensstudio.pl</a>
+        </div>
+    </div>
+</div>
+
+<main id="main-content" role="main">
+
+<!-- ═══ THANK YOU CENTER ═══ -->
+<section class="wow-thankyou">
+    <!-- Decorative floating rings -->
+    <div class="wow-thankyou__ring wow-thankyou__ring--1" aria-hidden="true"></div>
+    <div class="wow-thankyou__ring wow-thankyou__ring--2" aria-hidden="true"></div>
+
+    <div class="wow-container">
+        <!-- Animated Checkmark -->
+        <div class="wow-thankyou__check">
+            <svg viewBox="0 0 100 100" width="120" height="120">
+                <circle class="wow-thankyou__check-circle" cx="50" cy="50" r="46"/>
+                <polyline class="wow-thankyou__check-mark" points="30 52 44 66 70 38"/>
+            </svg>
+        </div>
+
+        <h1 class="wow-thankyou__title">Dziękuję za <span>wiadomość!</span></h1>
+        <p class="wow-thankyou__subtitle">Twoje zapytanie zostało pomyślnie wysłane. Skontaktuję się z Tobą w ciągu 24&nbsp;godzin, aby omówić szczegóły Twojej sesji.</p>
+
+        <!-- Next Steps -->
+        <div class="wow-thankyou__steps">
+            <div class="wow-thankyou__step">
+                <div class="wow-thankyou__step-number">01</div>
+                <p class="wow-thankyou__step-text">Przeglądam Twoje zapytanie</p>
+            </div>
+            <div class="wow-thankyou__step">
+                <div class="wow-thankyou__step-number">02</div>
+                <p class="wow-thankyou__step-text">Oddzwaniam lub odpisuję w&nbsp;ciągu 24h</p>
+            </div>
+            <div class="wow-thankyou__step">
+                <div class="wow-thankyou__step-number">03</div>
+                <p class="wow-thankyou__step-text">Ustalamy termin i&nbsp;szczegóły sesji</p>
+            </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="wow-thankyou__cta">
+            <a href="index.html" class="wow-btn wow-btn--accent">Wróć na stronę główną</a>
+            <a href="index.html#portfolio" class="wow-btn wow-btn--outline">Zobacz portfolio</a>
+        </div>
+
+        <!-- Social -->
+        <div class="wow-thankyou__social">
+            <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="wow-footer" role="contentinfo">
+    <div class="wow-footer__main" style="padding:48px 0;">
+        <div class="wow-container">
+            <div class="wow-footer__grid">
+                <div class="wow-footer__col wow-footer__col--brand">
+                    <a href="index.html" class="wow-footer__logo"><span class="wow-footer__logo-main">LENS</span><span class="wow-footer__logo-sub">STUDIO</span></a>
+                    <p class="wow-footer__tagline">Fotografia artystyczna<br>i komercyjna z pasją.</p>
+                    <div class="wow-footer__social">
+                        <a href="#" aria-label="Instagram" class="wow-footer__social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+                        <a href="#" aria-label="Facebook" class="wow-footer__social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    </div>
+                </div>
+                <div class="wow-footer__col">
+                    <h4 class="wow-footer__heading">Nawigacja</h4>
+                    <ul class="wow-footer__links">
+                        <li><a href="index.html">Strona główna</a></li>
+                        <li><a href="index.html#portfolio">Portfolio</a></li>
+                        <li><a href="index.html#uslugi">Usługi</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="wow-footer__col">
+                    <h4 class="wow-footer__heading">Kontakt</h4>
+                    <ul class="wow-footer__contact">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;margin-top:3px;color:var(--accent)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.61.69 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.75.33 1.55.56 2.36.69A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+48500600700">+48 500 600 700</a></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;margin-top:3px;color:var(--accent)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:kontakt@lensstudio.pl">kontakt@lensstudio.pl</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wow-footer__bottom">
+        <div class="wow-container">
+            <div class="wow-footer__bottom-inner">
+                <p class="wow-footer__copy">&copy; 2026 Lens Studio. Wszelkie prawa zastrzeżone.</p>
+                <nav class="wow-footer__legal">
+                    <a href="privacy.html">Polityka prywatności</a><span class="wow-footer__sep">·</span><a href="#">Regulamin</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

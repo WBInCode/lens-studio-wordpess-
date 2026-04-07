@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0a09">
+    <title>Lens Studio — Fotografia Artystyczna &amp; Komercyjna</title>
+    <meta name="description" content="Profesjonalne studio fotograficzne specjalizujące się w fotografii ślubnej, portretowej i komercyjnej. Warszawa.">
+
+    <!-- Preload Fonts -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=melodrama@300,400,500,600,700&f[]=switzer@300,400,500,600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- Critical CSS -->
+    <style>
+        .wow-preloader{position:fixed;inset:0;z-index:99999;background:#0c0a09;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+        .wow-preloader.is-loaded{opacity:0;visibility:hidden;pointer-events:none}
+        .wow-preloader__ring{width:48px;height:48px;border:2px solid rgba(234,179,8,.15);border-top-color:#eab308;border-radius:50%;animation:l-spin .8s linear infinite}
+        @keyframes l-spin{to{transform:rotate(360deg)}}
+        body.is-loading{overflow:hidden}
+    </style>
+</head>
+<body class="is-loading wow-grain">
+
+<!-- Preloader -->
+<div class="wow-preloader" aria-hidden="true">
+    <div class="wow-preloader__inner">
+        <div class="wow-preloader__ring"></div>
+        <span class="wow-preloader__text">LENS STUDIO</span>
+    </div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="wow-cursor" aria-hidden="true">
+    <span class="wow-cursor__text">View</span>
+</div>
+
+<!-- Grain Overlay -->
+<div class="wow-grain" aria-hidden="true"></div>
+
+<!-- Scroll Progress Bar -->
+<div class="wow-progress-bar" aria-hidden="true"></div>
+
+<!-- Skip Link -->
+<a href="#main-content" class="wow-skip-link">Przejdź do treści</a>
+
+<!-- ═══ HEADER ═══ -->
+<header class="wow-header" role="banner">
+    <div class="wow-header__inner">
+        <a href="index.html" class="wow-header__logo" aria-label="Lens Studio — Strona główna">
+            <span class="wow-header__logo-text">
+                <span class="wow-header__logo-main">LENS</span>
+                <span class="wow-header__logo-sub">STUDIO</span>
+            </span>
+        </a>
+
+        <nav class="wow-header__nav" role="navigation" aria-label="Nawigacja główna">
+            <ul class="wow-header__menu">
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#o-mnie">O mnie</a></li>
+                <li><a href="#proces">Jak pracuję</a></li>
+                <li><a href="#uslugi">Usługi</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+
+        <a href="contact.html" class="wow-header__cta wow-btn wow-btn--accent wow-btn--sm">Umów sesję</a>
+
+        <button class="wow-hamburger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="wow-mobile-menu">
+            <span class="wow-hamburger__line"></span>
+            <span class="wow-hamburger__line"></span>
+            <span class="wow-hamburger__line"></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="wow-mobile-menu" id="wow-mobile-menu" aria-hidden="true">
+    <div class="wow-mobile-menu__inner">
+        <nav class="wow-mobile-menu__nav" aria-label="Nawigacja mobilna">
+            <ul class="wow-mobile-menu__list">
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#o-mnie">O mnie</a></li>
+                <li><a href="#proces">Jak pracuję</a></li>
+                <li><a href="#uslugi">Usługi</a></li>
+                <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+        </nav>
+        <div class="wow-mobile-menu__footer">
+            <a href="tel:+48500600700" class="wow-mobile-menu__phone">+48 500 600 700</a>
+            <a href="mailto:kontakt@lensstudio.pl" class="wow-mobile-menu__email">kontakt@lensstudio.pl</a>
+        </div>
+    </div>
+</div>
+
+<main id="main-content" role="main">
+
+<!-- ═══ HERO — Stacked Type (Variant O) ═══ -->
+<section class="wow-hero" aria-label="Hero">
+    <div class="wow-hero__bg">
+        <div class="wow-hero__shape wow-hero__shape--1" aria-hidden="true"></div>
+        <div class="wow-hero__shape wow-hero__shape--2" aria-hidden="true"></div>
+    </div>
+
+    <div class="wow-hero__content">
+        <span class="wow-hero__overline wow-hero__stagger" style="--i:0">
+            <span class="wow-mono-tag">Fotografia artystyczna &amp; komercyjna</span>
+        </span>
+
+        <h1 class="wow-hero__title">
+            <span class="wow-hero__line wow-hero__line--outlined wow-hero__stagger" style="--i:1">CAPTURING</span>
+            <span class="wow-hero__line wow-hero__line--filled wow-hero__stagger" style="--i:2">MOMENTS</span>
+            <span class="wow-hero__line wow-hero__line--thin wow-hero__stagger" style="--i:3">
+                <em>that last</em> <strong>FOREVER</strong>
+            </span>
+        </h1>
+
+        <p class="wow-hero__subtitle wow-hero__stagger" style="--i:4">
+            Tworzymy obrazy, które opowiadają Twoją historię.<br class="wow-hide-mobile">
+            Każde zdjęcie to emocja zamknięta w kadrze.
+        </p>
+
+        <div class="wow-hero__cta wow-hero__stagger" style="--i:5">
+            <a href="#portfolio" class="wow-btn wow-btn--accent wow-btn--lg">
+                <span class="wow-btn__text">Zobacz portfolio</span>
+                <span class="wow-btn__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+            </a>
+            <a href="contact.html" class="wow-btn wow-btn--ghost wow-btn--lg">Umów sesję</a>
+        </div>
+
+        <div class="wow-hero__trust wow-hero__stagger" style="--i:6">
+            <span class="wow-hero__trust-label">Zaufali nam:</span>
+            <div class="wow-hero__trust-logos">
+                <span class="wow-trust-logo">VOGUE</span>
+                <span class="wow-trust-logo">ELLE</span>
+                <span class="wow-trust-logo">HARPER'S</span>
+                <span class="wow-trust-logo">Marie Claire</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="wow-hero__scroll" aria-hidden="true">
+        <span class="wow-hero__scroll-text">Scroll</span>
+        <div class="wow-hero__scroll-line"></div>
+    </div>
+</section>
+
+
+<!-- ═══ PORTFOLIO — Horizontal Scroll ═══ -->
+<section class="wow-portfolio" id="portfolio" aria-label="Portfolio">
+    <div class="wow-section-label" aria-hidden="true"><span>PORTFOLIO</span></div>
+
+    <div class="wow-container">
+        <div class="wow-section-header wow-section-header--left">
+            <span class="wow-mono-tag wow-scroll-reveal">02 — Wybrane realizacje</span>
+            <h2 class="wow-section-header__title wow-reveal-wipe-left">
+                Kadry, które<br><em>zostają w pamięci</em>
+            </h2>
+        </div>
+    </div>
+
+    <div class="wow-portfolio__track" data-cursor="view">
+        <div class="wow-portfolio__scroll">
+            <article class="wow-portfolio__item wow-portfolio__item--lg" data-cursor="view">
+                <div class="wow-portfolio__img-wrap">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=800&fit=crop"
+                         alt="Sesja ślubna — romantyczny portret pary w złotym świetle" width="1200" height="800" loading="lazy">
+                </div>
+                <div class="wow-portfolio__overlay">
+                    <span class="wow-portfolio__cat">Ślubna</span>
+                    <h3 class="wow-portfolio__name">Anna &amp; Michał</h3>
+                    <span class="wow-portfolio__year">2025</span>
+                </div>
+            </article>
+
+            <article class="wow-portfolio__item" data-cursor="view">
+                <div class="wow-portfolio__img-wrap">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=1000&fit=crop"
+                         alt="Portret kobiety w naturalnym świetle" width="800" height="1000" loading="lazy">
+                </div>
+                <div class="wow-portfolio__overlay">
+                    <span class="wow-portfolio__cat">Portret</span>
+                    <h3 class="wow-portfolio__name">Natalia — Emocje</h3>
+                    <span class="wow-portfolio__year">2025</span>
+                </div>
+            </article>
+
+            <article class="wow-portfolio__item" data-cursor="view">
+                <div class="wow-portfolio__img-wrap">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=1000&fit=crop"
+                         alt="Zdjęcie produktowe — butelka perfum na marmurze" width="800" height="1000" loading="lazy">
+                </div>
+                <div class="wow-portfolio__overlay">
+                    <span class="wow-portfolio__cat">Produktowa</span>
+                    <h3 class="wow-portfolio__name">Luxe Parfum</h3>
+                    <span class="wow-portfolio__year">2024</span>
+                </div>
+            </article>
+
+            <article class="wow-portfolio__item wow-portfolio__item--lg" data-cursor="view">
+                <div class="wow-portfolio__img-wrap">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&h=800&fit=crop"
+                         alt="Fotografia eventowa — koncert w nastrojowym oświetleniu" width="1200" height="800" loading="lazy">
+                </div>
+                <div class="wow-portfolio__overlay">
+                    <span class="wow-portfolio__cat">Event</span>
+                    <h3 class="wow-portfolio__name">Gala Artystów</h3>
+                    <span class="wow-portfolio__year">2024</span>
+                </div>
+            </article>
+
+            <article class="wow-portfolio__item" data-cursor="view">
+                <div class="wow-portfolio__img-wrap">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=1000&fit=crop"
+                         alt="Sesja modowa — modelka w studiu" width="800" height="1000" loading="lazy">
+                </div>
+                <div class="wow-portfolio__overlay">
+                    <span class="wow-portfolio__cat">Moda</span>
+                    <h3 class="wow-portfolio__name">Avant-Garde SS25</h3>
+                    <span class="wow-portfolio__year">2025</span>
+                </div>
+            </article>
+
+            <article class="wow-portfolio__item" data-cursor="view">
+                <div class="wow-portfolio__img-wrap">
+                    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&h=1000&fit=crop"
+                         alt="Fotografia architektoniczna — nowoczesny budynek" width="800" height="1000" loading="lazy">
+                </div>
+                <div class="wow-portfolio__overlay">
+                    <span class="wow-portfolio__cat">Architektura</span>
+                    <h3 class="wow-portfolio__name">Forma &amp; Światło</h3>
+                    <span class="wow-portfolio__year">2024</span>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="wow-container">
+        <div class="wow-portfolio__footer wow-scroll-reveal">
+            <a href="#" class="wow-link-arrow">
+                Zobacz pełne portfolio
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ ABOUT ═══ -->
+<section class="wow-about" id="o-mnie" aria-label="O mnie">
+    <div class="wow-container">
+        <div class="wow-about__grid">
+            <div class="wow-about__visual">
+                <div class="wow-about__img-wrap wow-reveal-wipe-left">
+                    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=900&h=1200&fit=crop"
+                         alt="Fotograf Marek Kowalski w studio z aparatem" width="900" height="1200" loading="lazy">
+                </div>
+                <div class="wow-about__badge wow-scroll-reveal">
+                    <span class="wow-about__badge-num">15<sup>+</sup></span>
+                    <span class="wow-about__badge-text">Lat<br>doświadczenia</span>
+                </div>
+            </div>
+
+            <div class="wow-about__content">
+                <span class="wow-mono-tag wow-scroll-reveal">03 — O mnie</span>
+                <h2 class="wow-about__title wow-blur-reveal">Marek<br><em>Kowalski</em></h2>
+                <div class="wow-about__bio wow-scroll-reveal">
+                    <p>Fotografię traktuję jako rozmowę bez słów. Przez ponad 15 lat pracy z aparatem nauczyłem się, że najpiękniejsze kadry powstają tam, gdzie autentyczność spotyka się ze światłem.</p>
+                    <p>Specjalizuję się w fotografii ślubnej, portretowej i komercyjnej. Moje prace publikowane były w Vogue Polska, Elle i Harper's Bazaar. Każdy projekt to dla mnie nowa historia do opowiedzenia.</p>
+                </div>
+                <div class="wow-about__signature wow-scroll-reveal">
+                    <span class="wow-about__sig-line"></span>
+                    <span class="wow-about__sig-name">Marek Kowalski</span>
+                    <span class="wow-about__sig-role">Founder &amp; Lead Photographer</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ STATS ═══ -->
+<section class="wow-stats" aria-label="Statystyki">
+    <div class="wow-stats__bg">
+        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1920&h=1080&fit=crop"
+             alt="" width="1920" height="1080" loading="lazy" aria-hidden="true">
+    </div>
+    <div class="wow-stats__overlay"></div>
+    <div class="wow-container">
+        <div class="wow-stats__inner">
+            <p class="wow-stats__statement wow-blur-reveal">Każde zdjęcie opowiada<br><em>historię</em></p>
+            <div class="wow-stats__grid">
+                <div class="wow-stats__item wow-scroll-reveal" style="--i:0">
+                    <span class="wow-stats__num" data-count="500">0</span><span class="wow-stats__plus">+</span>
+                    <span class="wow-stats__label">Sesji zdjęciowych</span>
+                </div>
+                <div class="wow-stats__item wow-scroll-reveal" style="--i:1">
+                    <span class="wow-stats__num" data-count="15">0</span>
+                    <span class="wow-stats__label">Lat doświadczenia</span>
+                </div>
+                <div class="wow-stats__item wow-scroll-reveal" style="--i:2">
+                    <span class="wow-stats__num" data-count="50">0</span><span class="wow-stats__plus">+</span>
+                    <span class="wow-stats__label">Nagród branżowych</span>
+                </div>
+                <div class="wow-stats__item wow-scroll-reveal" style="--i:3">
+                    <span class="wow-stats__num" data-count="100">0</span><span class="wow-stats__plus">%</span>
+                    <span class="wow-stats__label">Zadowolonych klientów</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ PROCESS ═══ -->
+<section class="wow-process" id="proces" aria-label="Jak pracuję">
+    <div class="wow-container">
+        <div class="wow-section-header wow-section-header--center">
+            <span class="wow-mono-tag wow-scroll-reveal">05 — Proces</span>
+            <h2 class="wow-section-header__title wow-blur-reveal">Jak <em>pracuję</em></h2>
+            <p class="wow-section-header__desc wow-scroll-reveal">Od pierwszej rozmowy do gotowych zdjęć — przejrzysty proces w 4 krokach.</p>
+        </div>
+
+        <div class="wow-process__timeline">
+            <div class="wow-process__line" aria-hidden="true">
+                <div class="wow-process__line-fill"></div>
+            </div>
+
+            <div class="wow-process__step wow-scroll-reveal" style="--i:0">
+                <div class="wow-process__num-wrap"><span class="wow-process__num">01</span></div>
+                <div class="wow-process__body">
+                    <h3 class="wow-process__title">Konsultacja</h3>
+                    <p class="wow-process__desc">Poznajemy się, rozmawiamy o Twojej wizji, stylu i oczekiwaniach. Razem planujemy koncepcję sesji dopasowaną do Twoich potrzeb.</p>
+                </div>
+            </div>
+
+            <div class="wow-process__step wow-scroll-reveal" style="--i:1">
+                <div class="wow-process__num-wrap"><span class="wow-process__num">02</span></div>
+                <div class="wow-process__body">
+                    <h3 class="wow-process__title">Planowanie</h3>
+                    <p class="wow-process__desc">Dobieramy lokalizację, moodboard, stylizację i harmonogram dnia. Wszystko jest przygotowane, abyś czuł się komfortowo.</p>
+                </div>
+            </div>
+
+            <div class="wow-process__step wow-scroll-reveal" style="--i:2">
+                <div class="wow-process__num-wrap"><span class="wow-process__num">03</span></div>
+                <div class="wow-process__body">
+                    <h3 class="wow-process__title">Sesja zdjęciowa</h3>
+                    <p class="wow-process__desc">Dzień pełen emocji! Tworzę atmosferę, w której poczujesz się naturalnie. Łapię momenty, które mówią więcej niż tysiąc słów.</p>
+                </div>
+            </div>
+
+            <div class="wow-process__step wow-scroll-reveal" style="--i:3">
+                <div class="wow-process__num-wrap"><span class="wow-process__num">04</span></div>
+                <div class="wow-process__body">
+                    <h3 class="wow-process__title">Dostawa zdjęć</h3>
+                    <p class="wow-process__desc">W ciągu 14 dni otrzymujesz galerię online z profesjonalnie obrobionymi zdjęciami. Wydruki i albumy na życzenie.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ TESTIMONIALS — Marquee ═══ -->
+<section class="wow-testimonials" aria-label="Opinie klientów">
+    <div class="wow-container">
+        <div class="wow-section-header wow-section-header--center">
+            <span class="wow-mono-tag wow-scroll-reveal">06 — Opinie</span>
+            <h2 class="wow-section-header__title wow-blur-reveal">Co mówią<br><em>nasi klienci</em></h2>
+        </div>
+    </div>
+
+    <div class="wow-marquee wow-marquee--left" aria-label="Opinie klientów">
+        <div class="wow-marquee__inner">
+            <blockquote class="wow-testimonial-card">
+                <div class="wow-testimonial-card__stars">★★★★★</div>
+                <p class="wow-testimonial-card__text">„Marek uchwycił emocje, o których istnieniu nawet nie wiedzieliśmy. Nasze zdjęcia ślubne to prawdziwe dzieła sztuki."</p>
+                <footer class="wow-testimonial-card__author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Anna Nowak" width="48" height="48" loading="lazy">
+                    <div><cite class="wow-testimonial-card__name">Anna Nowak</cite><span class="wow-testimonial-card__role">Sesja ślubna</span></div>
+                </footer>
+            </blockquote>
+            <blockquote class="wow-testimonial-card">
+                <div class="wow-testimonial-card__stars">★★★★★</div>
+                <p class="wow-testimonial-card__text">„Profesjonalizm na najwyższym poziomie. Zdjęcia produktowe przerosły nasze oczekiwania i znacznie zwiększyły sprzedaż."</p>
+                <footer class="wow-testimonial-card__author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="Tomasz Wiśniewski" width="48" height="48" loading="lazy">
+                    <div><cite class="wow-testimonial-card__name">Tomasz Wiśniewski</cite><span class="wow-testimonial-card__role">CEO, Luxe Brand</span></div>
+                </footer>
+            </blockquote>
+            <blockquote class="wow-testimonial-card">
+                <div class="wow-testimonial-card__stars">★★★★★</div>
+                <p class="wow-testimonial-card__text">„Marek ma dar widzenia tego, co inni pomijają. Moja sesja portretowa to najlepsze zdjęcia jakie kiedykolwiek miałam."</p>
+                <footer class="wow-testimonial-card__author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="Katarzyna Zielińska" width="48" height="48" loading="lazy">
+                    <div><cite class="wow-testimonial-card__name">Katarzyna Zielińska</cite><span class="wow-testimonial-card__role">Sesja portretowa</span></div>
+                </footer>
+            </blockquote>
+            <blockquote class="wow-testimonial-card">
+                <div class="wow-testimonial-card__stars">★★★★★</div>
+                <p class="wow-testimonial-card__text">„Fantastyczna współpraca przy kampanii. Zdjęcia idealnie oddały charakter naszej marki i tożsamość wizualną."</p>
+                <footer class="wow-testimonial-card__author">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop" alt="Piotr Kowalczyk" width="48" height="48" loading="lazy">
+                    <div><cite class="wow-testimonial-card__name">Piotr Kowalczyk</cite><span class="wow-testimonial-card__role">Dyrektor Kreatywny</span></div>
+                </footer>
+            </blockquote>
+            <blockquote class="wow-testimonial-card">
+                <div class="wow-testimonial-card__stars">★★★★★</div>
+                <p class="wow-testimonial-card__text">„Dzięki zdjęciom z gali nasz event zyskał ogromny rozgłos w mediach. Marek łapie energię momentu jak nikt inny."</p>
+                <footer class="wow-testimonial-card__author">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="Marta Kamińska" width="48" height="48" loading="lazy">
+                    <div><cite class="wow-testimonial-card__name">Marta Kamińska</cite><span class="wow-testimonial-card__role">Event Manager</span></div>
+                </footer>
+            </blockquote>
+            <blockquote class="wow-testimonial-card">
+                <div class="wow-testimonial-card__stars">★★★★★</div>
+                <p class="wow-testimonial-card__text">„Trzecia sesja z Markiem i jak zawsze — perfekcja. Rozumie moją wizję zanim ją wypowiem. Polecam z całego serca!"</p>
+                <footer class="wow-testimonial-card__author">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="Jakub Lewandowski" width="48" height="48" loading="lazy">
+                    <div><cite class="wow-testimonial-card__name">Jakub Lewandowski</cite><span class="wow-testimonial-card__role">Influencer</span></div>
+                </footer>
+            </blockquote>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="wow-marquee__inner" aria-hidden="true">
+            <blockquote class="wow-testimonial-card"><div class="wow-testimonial-card__stars">★★★★★</div><p class="wow-testimonial-card__text">„Marek uchwycił emocje, o których istnieniu nawet nie wiedzieliśmy. Nasze zdjęcia ślubne to prawdziwe dzieła sztuki."</p><footer class="wow-testimonial-card__author"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" width="48" height="48" loading="lazy"><div><cite class="wow-testimonial-card__name">Anna Nowak</cite><span class="wow-testimonial-card__role">Sesja ślubna</span></div></footer></blockquote>
+            <blockquote class="wow-testimonial-card"><div class="wow-testimonial-card__stars">★★★★★</div><p class="wow-testimonial-card__text">„Profesjonalizm na najwyższym poziomie. Zdjęcia produktowe przerosły nasze oczekiwania i znacznie zwiększyły sprzedaż."</p><footer class="wow-testimonial-card__author"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="" width="48" height="48" loading="lazy"><div><cite class="wow-testimonial-card__name">Tomasz Wiśniewski</cite><span class="wow-testimonial-card__role">CEO, Luxe Brand</span></div></footer></blockquote>
+            <blockquote class="wow-testimonial-card"><div class="wow-testimonial-card__stars">★★★★★</div><p class="wow-testimonial-card__text">„Marek ma dar widzenia tego, co inni pomijają. Moja sesja portretowa to najlepsze zdjęcia jakie kiedykolwiek miałam."</p><footer class="wow-testimonial-card__author"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="" width="48" height="48" loading="lazy"><div><cite class="wow-testimonial-card__name">Katarzyna Zielińska</cite><span class="wow-testimonial-card__role">Sesja portretowa</span></div></footer></blockquote>
+            <blockquote class="wow-testimonial-card"><div class="wow-testimonial-card__stars">★★★★★</div><p class="wow-testimonial-card__text">„Fantastyczna współpraca przy kampanii. Zdjęcia idealnie oddały charakter naszej marki i tożsamość wizualną."</p><footer class="wow-testimonial-card__author"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop" alt="" width="48" height="48" loading="lazy"><div><cite class="wow-testimonial-card__name">Piotr Kowalczyk</cite><span class="wow-testimonial-card__role">Dyrektor Kreatywny</span></div></footer></blockquote>
+            <blockquote class="wow-testimonial-card"><div class="wow-testimonial-card__stars">★★★★★</div><p class="wow-testimonial-card__text">„Dzięki zdjęciom z gali nasz event zyskał ogromny rozgłos w mediach. Marek łapie energię momentu jak nikt inny."</p><footer class="wow-testimonial-card__author"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="" width="48" height="48" loading="lazy"><div><cite class="wow-testimonial-card__name">Marta Kamińska</cite><span class="wow-testimonial-card__role">Event Manager</span></div></footer></blockquote>
+            <blockquote class="wow-testimonial-card"><div class="wow-testimonial-card__stars">★★★★★</div><p class="wow-testimonial-card__text">„Trzecia sesja z Markiem i jak zawsze — perfekcja. Rozumie moją wizję zanim ją wypowiem. Polecam z całego serca!"</p><footer class="wow-testimonial-card__author"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="" width="48" height="48" loading="lazy"><div><cite class="wow-testimonial-card__name">Jakub Lewandowski</cite><span class="wow-testimonial-card__role">Influencer</span></div></footer></blockquote>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ SERVICES — Bento Grid ═══ -->
+<section class="wow-services" id="uslugi" aria-label="Usługi">
+    <div class="wow-container">
+        <div class="wow-section-header wow-section-header--left">
+            <span class="wow-mono-tag wow-scroll-reveal">07 — Usługi</span>
+            <h2 class="wow-section-header__title wow-reveal-wipe-left">Czym się<br><em>zajmuję</em></h2>
+        </div>
+
+        <div class="wow-services__bento">
+            <article class="wow-service-card wow-service-card--lg wow-scroll-reveal" style="--i:0" data-cursor="view">
+                <div class="wow-service-card__img"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1200&h=800&fit=crop" alt="Fotografia ślubna" width="1200" height="800" loading="lazy"></div>
+                <div class="wow-service-card__content"><span class="wow-service-card__num">01</span><h3 class="wow-service-card__title">Fotografia<br>ślubna</h3><p class="wow-service-card__desc">Reportaż pełen emocji. Dokument Waszego najważniejszego dnia w naturalny, niepowtarzalny sposób.</p><span class="wow-service-card__price">od 4 500 zł</span></div>
+            </article>
+
+            <article class="wow-service-card wow-scroll-reveal" style="--i:1" data-cursor="view">
+                <div class="wow-service-card__img"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=800&fit=crop" alt="Fotografia portretowa" width="600" height="800" loading="lazy"></div>
+                <div class="wow-service-card__content"><span class="wow-service-card__num">02</span><h3 class="wow-service-card__title">Portretowa</h3><p class="wow-service-card__desc">Portrety indywidualne i biznesowe, które oddają Twoją osobowość.</p><span class="wow-service-card__price">od 800 zł</span></div>
+            </article>
+
+            <article class="wow-service-card wow-scroll-reveal" style="--i:2" data-cursor="view">
+                <div class="wow-service-card__img"><img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&h=800&fit=crop" alt="Fotografia produktowa" width="600" height="800" loading="lazy"></div>
+                <div class="wow-service-card__content"><span class="wow-service-card__num">03</span><h3 class="wow-service-card__title">Produktowa</h3><p class="wow-service-card__desc">Zdjęcia produktowe, lookbooki i packshoty dla e-commerce i reklam.</p><span class="wow-service-card__price">od 1 200 zł</span></div>
+            </article>
+
+            <article class="wow-service-card wow-scroll-reveal" style="--i:3" data-cursor="view">
+                <div class="wow-service-card__img"><img src="https://images.unsplash.com/photo-1540575467063-178a50e2fd60?w=600&h=800&fit=crop" alt="Fotografia eventowa" width="600" height="800" loading="lazy"></div>
+                <div class="wow-service-card__content"><span class="wow-service-card__num">04</span><h3 class="wow-service-card__title">Eventowa</h3><p class="wow-service-card__desc">Dokumentacja konferencji, gal, eventów firmowych i koncertów.</p><span class="wow-service-card__price">od 2 000 zł</span></div>
+            </article>
+
+            <article class="wow-service-card wow-service-card--lg wow-scroll-reveal" style="--i:4" data-cursor="view">
+                <div class="wow-service-card__img"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&h=800&fit=crop" alt="Sesje komercyjne i modowe" width="1200" height="800" loading="lazy"></div>
+                <div class="wow-service-card__content"><span class="wow-service-card__num">05</span><h3 class="wow-service-card__title">Sesje<br>komercyjne</h3><p class="wow-service-card__desc">Sesje modowe, kampanie reklamowe i content na social media. Pełna produkcja od koncepcji po retusz.</p><span class="wow-service-card__price">wycena indywidualna</span></div>
+            </article>
+
+            <article class="wow-service-card wow-scroll-reveal" style="--i:5" data-cursor="view">
+                <div class="wow-service-card__img"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=800&fit=crop" alt="Fotografia artystyczna" width="600" height="800" loading="lazy"></div>
+                <div class="wow-service-card__content"><span class="wow-service-card__num">06</span><h3 class="wow-service-card__title">Artystyczna</h3><p class="wow-service-card__desc">Projekty autorskie, fine art prints, wystawy i kolekcje limitowane.</p><span class="wow-service-card__price">zapytaj o projekt</span></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="wow-final-cta" aria-label="Zaproszenie do kontaktu">
+    <div class="wow-container">
+        <div class="wow-final-cta__inner">
+            <span class="wow-mono-tag wow-scroll-reveal">Gotowy?</span>
+            <h2 class="wow-final-cta__title wow-blur-reveal">Opowiedzmy<br>Twoją <em>historię</em></h2>
+            <div class="wow-final-cta__line" aria-hidden="true"></div>
+            <p class="wow-final-cta__text wow-scroll-reveal">
+                Każda wielka sesja zaczyna się od rozmowy.<br>
+                Napisz do mnie, a wspólnie stworzymy coś wyjątkowego.
+            </p>
+            <div class="wow-final-cta__buttons wow-scroll-reveal">
+                <a href="contact.html" class="wow-btn wow-btn--accent wow-btn--lg">
+                    <span class="wow-btn__text">Umów bezpłatną konsultację</span>
+                    <span class="wow-btn__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                </a>
+                <a href="tel:+48500600700" class="wow-btn wow-btn--ghost wow-btn--lg">+48 500 600 700</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main><!-- #main-content -->
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="wow-footer" role="contentinfo">
+    <div class="wow-footer__cta-strip">
+        <div class="wow-container">
+            <div class="wow-footer__cta-inner">
+                <p class="wow-footer__cta-text">Masz pomysł na sesję?</p>
+                <a href="contact.html" class="wow-btn wow-btn--accent">
+                    Porozmawiajmy
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="wow-footer__main">
+        <div class="wow-container">
+            <div class="wow-footer__grid">
+                <div class="wow-footer__col wow-footer__col--brand">
+                    <a href="index.html" class="wow-footer__logo">
+                        <span class="wow-footer__logo-main">LENS</span>
+                        <span class="wow-footer__logo-sub">STUDIO</span>
+                    </a>
+                    <p class="wow-footer__tagline">Fotografia artystyczna<br>i komercyjna z pasją.</p>
+                    <div class="wow-footer__social">
+                        <a href="#" aria-label="Instagram" class="wow-footer__social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+                        <a href="#" aria-label="Facebook" class="wow-footer__social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" aria-label="Behance" class="wow-footer__social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 11c1.38 0 2.5-.9 2.5-2s-1.12-2-2.5-2H3v4h4.5zM3 13v4h5c1.38 0 2.5-.9 2.5-2s-1.12-2-2.5-2H3zm12-6h6v1.5h-6V7z"/></svg></a>
+                        <a href="#" aria-label="Pinterest" class="wow-footer__social-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="wow-footer__col">
+                    <h4 class="wow-footer__heading">Nawigacja</h4>
+                    <ul class="wow-footer__links">
+                        <li><a href="index.html">Strona główna</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#uslugi">Usługi</a></li>
+                        <li><a href="#o-mnie">O mnie</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div class="wow-footer__col">
+                    <h4 class="wow-footer__heading">Usługi</h4>
+                    <ul class="wow-footer__links">
+                        <li><a href="#">Fotografia ślubna</a></li>
+                        <li><a href="#">Fotografia portretowa</a></li>
+                        <li><a href="#">Fotografia produktowa</a></li>
+                        <li><a href="#">Fotografia eventowa</a></li>
+                        <li><a href="#">Sesje komercyjne</a></li>
+                    </ul>
+                </div>
+
+                <div class="wow-footer__col">
+                    <h4 class="wow-footer__heading">Kontakt</h4>
+                    <ul class="wow-footer__contact">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;margin-top:3px;color:var(--accent)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ul. Artystyczna 15/3<br>00-001 Warszawa</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;margin-top:3px;color:var(--accent)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.61.69 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.75.33 1.55.56 2.36.69A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+48500600700">+48 500 600 700</a></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;margin-top:3px;color:var(--accent)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:kontakt@lensstudio.pl">kontakt@lensstudio.pl</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wow-footer__bottom">
+        <div class="wow-container">
+            <div class="wow-footer__bottom-inner">
+                <p class="wow-footer__copy">&copy; 2026 Lens Studio. Wszelkie prawa zastrzeżone.</p>
+                <nav class="wow-footer__legal">
+                    <a href="privacy.html">Polityka prywatności</a>
+                    <span class="wow-footer__sep">·</span>
+                    <a href="#">Regulamin</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Main JS -->
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/*
+Theme Name: Lens Studio
+Theme URI: https://example.com/lens-studio
+Author: Studio Dev
+Author URI: https://example.com
+Description: Dark Cinematic photography portfolio theme — Awwwards-level design with custom cursor, film grain overlay, scroll-driven animations, and dramatic typography.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lens-studio
+Tags: photography, portfolio, dark, one-column, custom-menu, featured-images
+
+Design DNA:
+  Archetyp: Dark Cinematic (#16)
+  Layout: Full-Bleed Sections
+  Animacja: Reveal Masks + Blur-to-Sharp Reveal
+  Wyroznik: Custom Cursor + Noise Grain Overlay
+  Paleta: Charcoal Gold (#11)
+  Typography: Melodrama + Switzer + JetBrains Mono
+  Hero: O — Stacked Type
+*/
